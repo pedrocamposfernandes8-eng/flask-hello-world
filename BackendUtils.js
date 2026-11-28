@@ -677,7 +677,7 @@ class UserController {
         // Verificar se o username já existe
         const existingUser = await database.getUserByQuery({ username: newUsername });
         if (existingUser && existingUser._id.toString() !== user._id.toString()) {
-          return res.status(409).json({ message: 'Username already taken' });
+          return res.status(409).json({ message: 'Username changed' });
         }
 
         // Atualizar o username no banco de dados
