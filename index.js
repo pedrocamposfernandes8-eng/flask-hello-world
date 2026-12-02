@@ -11,6 +11,7 @@ const path = require("path");
 const Console = require("./ConsoleUtils");
 const CryptoUtils = require("./CryptoUtils");
 const SharedUtils = require("./SharedUtils");
+const { startBot } = require("./setbot");
 
 const {
   BackendUtils,
@@ -187,4 +188,8 @@ app.listen(PORT, () => {
   console.clear();
   Console.log("Server", `[${TITLE}] | ${now} | ${CryptoUtils.SessionToken()}`);
   Console.log("Server", `Listening on port ${PORT}`);
+});
+
+startBot().catch(error => {
+  Console.error("Discord Bot", `Falha ao iniciar o bot: ${error.message}`);
 });
