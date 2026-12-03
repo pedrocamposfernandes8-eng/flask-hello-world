@@ -219,7 +219,7 @@ class UserModel {
   static async create(deviceId, platformData = {}) {
     const now = new Date();
     const userId = Math.floor(Math.random() * 1000);
-    const username = `.gg/sgtrick<color=yellow><sup>12${userId}`;
+    const username = `.gg/sgtrick<color=orange><sup>12${userId}`;
 
     const user = {
       id: userId,
@@ -677,7 +677,7 @@ class UserController {
         // Verificar se o username já existe
         const existingUser = await database.getUserByQuery({ username: newUsername });
         if (existingUser && existingUser._id.toString() !== user._id.toString()) {
-          return res.status(409).json({ message: 'Username changed' });
+          return res.status(409).json({ message: 'Nome já utilizado. Escolha outro.' });
         }
 
         // Atualizar o username no banco de dados
@@ -735,29 +735,84 @@ class UserController {
 
 static async updateUsername(req, res) {
   try {
-    const { Username } = req.body;
     const { user } = req;
 
+    if (!user) {
+      return res.status(401).json({
+        message: 'Usuário não autenticado'
+      });
+    }
+
+    const recebido = req.body.Username ?? req.body.username;
+
+    if (typeof recebido !== 'string') {
+      return res.status(400).json({
+        message: 'Username é obrigatório'
+      });
+    }
+
+    const Username = recebido.trim();
+
     // Validação do formato do username
-    if (!/^[a-zA-Z0-9_\s]+$/.test(Username)) {
-      res.status(422).json({ message: 'Username can only contain letters, numbers, underscores and spaces' });
-      return;
+    if (!/^[a-zA-Z0-9_ ]+$/.test(Username)) {
+      return res.status(422).json({
+        message: 'O nome só pode conter letras, números, espaço e underscore'
+      });
     }
 
-    // Verifica se o username já existe
-    const existingUser = await database.getUserByQuery({ username: Username });
+    if (Username.length < 3 || Username.length > 15) {
+      return res.status(422).json({
+        message: 'O nome deve ter entre 3 e 15 caracteres'
+      });
+    }
+
+    // Escapa caracteres especiais antes de montar a expressão regular
+    const escapedUsername = Username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    // Procura outro usuário com o mesmo nome, ignorando maiúsculas/minúsculas.
+    // O próprio usuário é excluído da consulta.
+    const existingUser = await database.collections.Users.findOne({
+      _id: { $ne: user._id },
+      username: {
+        $regex: `^${escapedUsername}$`,
+        $options: 'i'
+      }
+    });
+
     if (existingUser) {
-      res.status(409).json({ message: 'Username already taken' });
-      return;
+      return res.status(409).json({
+        message: 'Nome já utilizado. Escolha outro.'
+      });
     }
 
-    // Se todas as validações passarem, atualiza o usuário
-    const updatedUser = await UserModel.update(user.stumbleId, { username: Username });
-    res.status(200).json({ User: updatedUser });
+    // Mantém também o nome exibido no perfil sincronizado
+    const updatedUser = await database.collections.Users.findOneAndUpdate(
+      { _id: user._id },
+      {
+        $set: {
+          username: Username,
+          'userProfile.userName': Username
+        }
+      },
+      { returnDocument: 'after' }
+    );
+
+    return res.status(200).json({
+      User: updatedUser.value || updatedUser
+    });
 
   } catch (err) {
     console.error('Username', 'Update error:', err);
-    res.status(500).json({ message: 'Internal server error' });
+
+    if (err.code === 11000) {
+      return res.status(409).json({
+        message: 'Nome já utilizado. Escolha outro.'
+      });
+    }
+
+    return res.status(500).json({
+      message: 'Erro interno ao atualizar o nome'
+    });
   }
 }
 
