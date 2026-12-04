@@ -59,7 +59,7 @@ const BackendUtils = {
 class Database {
   constructor() {
     this.mongoUri = process.env.mongoUri;
-    this.dbName = 'StumbleCash64';
+    this.dbName = 'StumbleTrick';
     this.client = null;
     this.db = null;
     this.collections = {
