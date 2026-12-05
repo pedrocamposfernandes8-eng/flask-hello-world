@@ -189,7 +189,7 @@ client.once('clientReady', async (c) => {
         console.log('⏳ Registering slash (/) commands...');
         const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
         await rest.put(Routes.applicationCommands(c.user.id), { body: commands });
-        console.log('<:checkmarkyes:1577768917651300362> Successfully registered global slash (/) commands!');
+        console.log('<:checkmarkyes:1563377233811214469> Successfully registered global slash (/) commands!');
         if (guildId) {
             try {
                 await rest.put(Routes.applicationGuildCommands(c.user.id, guildId), { body: [] });
@@ -209,14 +209,14 @@ client.on('interactionCreate', async (interaction) => {
     const { commandName } = interaction;
 
     if (!interaction.member) {
-        return interaction.reply({ content: '<:checkmarkno:1577769874216845333> You must use this command inside the Discord server!', ephemeral: true });
+        return interaction.reply({ content: '<:checkmarkno:1563377233811214469> You must use this command inside the Discord server!', ephemeral: true });
     }
 
     const isStaff = interaction.member.permissions.has('Administrator') || interaction.member.roles.cache.some(r => r.name.toLowerCase() === 'perms');
 
     // --- SETNICK COMMAND (kept from the existing nick bot) ---
     if (commandName === 'setnick') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const playerId = interaction.options.getString('id');
         const newName = interaction.options.getString('nome');
         try {
@@ -226,9 +226,9 @@ client.on('interactionCreate', async (interaction) => {
             queries.push({ stumbleId: playerId });
             const query = queries.length === 1 ? queries[0] : { $or: queries };
             const user = await usersCollection.findOne(query);
-            if (!user) return interaction.reply({ content: `<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}** in the database.`, ephemeral: true });
+            if (!user) return interaction.reply({ content: `<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}** in the database.`, ephemeral: true });
             const duplicate = await usersCollection.findOne({ username: newName, _id: { $ne: user._id } });
-            if (duplicate) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Error:** That username is already being used by another player.', ephemeral: true });
+            if (duplicate) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Error:** That username is already being used by another player.', ephemeral: true });
             const oldName = user.username;
             await usersCollection.updateOne(
                 { _id: user._id },
@@ -237,7 +237,7 @@ client.on('interactionCreate', async (interaction) => {
                     $push: { oldNames: { name: oldName, changedAt: new Date() } }
                 }
             );
-            return interaction.reply({ content: `<:checkmarkyes:1577768917651300362> **Username Updated:** ${oldName} → ${newName}`, ephemeral: true });
+            return interaction.reply({ content: `<:checkmarkyes:1563377233811214469> **Username Updated:** ${oldName} → ${newName}`, ephemeral: true });
         } catch (error) {
             console.error(error);
             return interaction.reply({ content: '⚠️ Database error while updating the username.', ephemeral: true });
@@ -254,16 +254,16 @@ client.on('interactionCreate', async (interaction) => {
                 `**Network Status 🛰️**\n• \`Backend is running smoothly\`\n\n` +
                 `**Latency ⏱️**\n• \`${client.ws.ping}ms\`\n\n` +
                 `**Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
-                `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Online & Synced\``
+                `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1563377233811214469> \`Online & Synced\``
             )
-            .setFooter({ text: 'Stumble Hize • PC System' })
+            .setFooter({ text: 'Stumble Trick • PC System' })
             .setTimestamp();
         await interaction.reply({ embeds: [pingEmbed] });
     }
 
     // --- MAINTENANCE COMMAND (Staff Only) ---
     if (commandName === 'maintenance') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
 
         const state = interaction.options.getString('state');
         const turningOn = state === 'on';
@@ -294,7 +294,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Admin Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• ${turningOn ? '<:checkmarkno:1577769874216845333> `Backend Rejecting Logins`' : '<:checkmarkyes:1577768917651300362> `Backend Accepting Logins`'}`
                 )
-                .setFooter({ text: 'Stumble Hize • PC Staff System' })
+                .setFooter({ text: 'Stumble Trick • PC Staff System' })
                 .setTimestamp();
 
             await interaction.reply({ embeds: [logEmbed] });
@@ -310,12 +310,12 @@ client.on('interactionCreate', async (interaction) => {
         const newName = interaction.options.getString('newname');
 
         if (newName.includes('#') || newName.includes('<') || newName.includes('>')) {
-            return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Error:** You cannot use `#`, `<`, or `>` symbols in your new name!', ephemeral: true });
+            return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Error:** You cannot use `#`, `<`, or `>` symbols in your new name!', ephemeral: true });
         }
 
         try {
             const user = await usersCollection.findOne({ $or: [{ stumbleId: playerId }, { id: parseInt(playerId) || -1 }] });
-            if (!user) return interaction.reply({ content: `<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}** in the database.`, ephemeral: true });
+            if (!user) return interaction.reply({ content: `<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}** in the database.`, ephemeral: true });
 
             const oldName = user.username;
             const now = new Date();
@@ -329,7 +329,7 @@ client.on('interactionCreate', async (interaction) => {
             }
 
             if (limitData.count >= 3) {
-                return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Limit Reached:** You have used all 3 name changes for this month. Please try again next month or ask an Admin to reset your limit!', ephemeral: true });
+                return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Limit Reached:** You have used all 3 name changes for this month. Please try again next month or ask an Admin to reset your limit!', ephemeral: true });
             }
 
             limitData.count += 1;
@@ -354,7 +354,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Changes Available <:leaderboard:1577770393467490376>**\n• \`${remaining} remaining\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Database Synced\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC Name System' })
+                .setFooter({ text: 'Stumble Trick • PC Name System' })
                 .setTimestamp();
 
             await interaction.reply({ embeds: [logEmbed] });
@@ -366,11 +366,11 @@ client.on('interactionCreate', async (interaction) => {
 
     // --- RESET LIMIT COMMAND (Staff Only) ---
     if (commandName === 'resetlimit') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const playerId = interaction.options.getString('playerid');
         try {
             const user = await usersCollection.findOne({ $or: [{ stumbleId: playerId }, { id: parseInt(playerId) || -1 }] });
-            if (!user) return interaction.reply(`<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}**.`);
+            if (!user) return interaction.reply(`<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}**.`);
 
             const now = new Date();
             const resetData = { count: 0, month: now.getMonth(), year: now.getFullYear() };
@@ -423,7 +423,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Admin Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Database Synced (Forced)\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC Staff System' })
+                .setFooter({ text: 'Stumble Trick • PC Staff System' })
                 .setTimestamp();
             await interaction.reply({ embeds: [logEmbed] });
         } catch (error) {
@@ -440,7 +440,7 @@ client.on('interactionCreate', async (interaction) => {
         let roleTag = "", mainColor = "";
 
         if (requestedName.includes('#') || requestedName.includes('<') || requestedName.includes('>')) {
-            return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Error:** You cannot use `#`, `<`, or `>` symbols in your name!', ephemeral: true });
+            return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Error:** You cannot use `#`, `<`, or `>` symbols in your name!', ephemeral: true });
         }
 
         if (memberRoles.some(r => r.name.toLowerCase() === 'goat')) { roleTag = "GOAT"; mainColor = "cyan"; }
@@ -450,7 +450,7 @@ client.on('interactionCreate', async (interaction) => {
 
         try {
             const user = await usersCollection.findOne({ $or: [{ stumbleId: playerId }, { id: parseInt(playerId) || -1 }] });
-            if (!user) return interaction.reply({ content: `<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}**.`, ephemeral: true });
+            if (!user) return interaction.reply({ content: `<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}**.`, ephemeral: true });
 
             let newNameWithColors = "";
             if (roleTag === "GOAT") {
@@ -475,7 +475,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Custom Color Applied\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC Name System' })
+                .setFooter({ text: 'Stumble Trick • PC Name System' })
                 .setTimestamp();
             await interaction.reply({ embeds: [logEmbed] });
         } catch (error) {
@@ -486,12 +486,12 @@ client.on('interactionCreate', async (interaction) => {
 
     // --- BAN COMMAND (Staff) ---
     if (commandName === 'ban') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const playerId = interaction.options.getString('playerid');
         const reason = interaction.options.getString('reason');
         try {
             const user = await usersCollection.findOne({ $or: [{ stumbleId: playerId }, { id: parseInt(playerId) || -1 }] });
-            if (!user) return interaction.reply(`<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}**.`);
+            if (!user) return interaction.reply(`<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}**.`);
             await usersCollection.updateOne({ _id: user._id }, { $set: { isBanned: true, banReason: reason } });
 
             const logEmbed = new EmbedBuilder()
@@ -504,7 +504,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Admin Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkno:1577769874216845333> \`Access Revoked\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC Staff System' })
+                .setFooter({ text: 'Stumble Trick • PC Staff System' })
                 .setTimestamp();
             await interaction.reply({ embeds: [logEmbed] });
         } catch (error) { console.error(error); await interaction.reply({ content: '⚠️ Database error.', ephemeral: true }); }
@@ -512,11 +512,11 @@ client.on('interactionCreate', async (interaction) => {
 
     // --- UNBAN COMMAND (Staff) ---
     if (commandName === 'unban') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const playerId = interaction.options.getString('playerid');
         try {
             const user = await usersCollection.findOne({ $or: [{ stumbleId: playerId }, { id: parseInt(playerId) || -1 }] });
-            if (!user) return interaction.reply(`<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}**.`);
+            if (!user) return interaction.reply(`<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}**.`);
             await usersCollection.updateOne({ _id: user._id }, { $set: { isBanned: false }, $unset: { banReason: "" } });
 
             const logEmbed = new EmbedBuilder()
@@ -536,14 +536,14 @@ client.on('interactionCreate', async (interaction) => {
 
     // --- SET STATS COMMAND (Staff) ---
     if (commandName === 'setstats') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const playerId = interaction.options.getString('playerid');
         const crowns = interaction.options.getInteger('crowns');
         const trophies = interaction.options.getInteger('trophies');
         const gems = interaction.options.getInteger('gems');
         try {
             const user = await usersCollection.findOne({ $or: [{ stumbleId: playerId }, { id: parseInt(playerId) || -1 }] });
-            if (!user) return interaction.reply(`<:checkmarkno:1577769874216845333> **Error:** Could not find player ID **${playerId}**.`);
+            if (!user) return interaction.reply(`<:checkmarkno:1563377233811214469> **Error:** Could not find player ID **${playerId}**.`);
             const updates = {}; let statsText = "";
             if (crowns !== null) { updates.crowns = crowns; statsText += `• <:crowns:1577769009380860098> Crowns: \`${crowns}\`\n`; }
             if (trophies !== null) { updates.skillRating = trophies; statsText += `• <:trophy:1577770089120276671> Trophies: \`${trophies}\`\n`; }
@@ -566,7 +566,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Admin Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Database Synced\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC Staff System' })
+                .setFooter({ text: 'Stumble Trick • PC Staff System' })
                 .setTimestamp();
             await interaction.reply({ embeds: [logEmbed] });
         } catch (error) { console.error(error); await interaction.reply({ content: '⚠️ Database error.', ephemeral: true }); }
@@ -598,7 +598,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Admin Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Database Synced\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC Staff System' })
+                .setFooter({ text: 'Stumble Trick • PC Staff System' })
                 .setTimestamp();
             await interaction.reply({ embeds: [logEmbed] });
         } catch (error) { console.error(error); await interaction.reply({ content: '⚠️ Database error.', ephemeral: true }); }
@@ -611,9 +611,9 @@ client.on('interactionCreate', async (interaction) => {
         if (newId < 0 || newId > 999) return interaction.reply({ content: '⚠️ The new ID must be a number between **0 and 999**.', ephemeral: true });
         try {
             const existingUser = await usersCollection.findOne({ id: newId });
-            if (existingUser) return interaction.reply({ content: `<:checkmarkno:1577769874216845333> **Error:** The ID **${newId}** is already taken by another player! Try a different number.`, ephemeral: true });
+            if (existingUser) return interaction.reply({ content: `<:checkmarkno:1563377233811214469> **Error:** The ID **${newId}** is already taken by another player! Try a different number.`, ephemeral: true });
             const user = await usersCollection.findOne({ $or: [{ stumbleId: currentId }, { id: parseInt(currentId) || -1 }] });
-            if (!user) return interaction.reply({ content: `<:checkmarkno:1577769874216845333> **Error:** Could not find your current player ID **${currentId}**.`, ephemeral: true });
+            if (!user) return interaction.reply({ content: `<:checkmarkno:1563377233811214469> **Error:** Could not find your current player ID **${currentId}**.`, ephemeral: true });
             const oldId = user.id;
             await usersCollection.updateOne({ _id: user._id }, { $set: { id: newId } });
 
@@ -627,7 +627,7 @@ client.on('interactionCreate', async (interaction) => {
                     `**Discord <:discord:1577768879969796297>**\n• \`@${interaction.user.username}\`\n\n` +
                     `**Status <:leaderboard:1577770393467490376>**\n• <:checkmarkyes:1577768917651300362> \`Database Synced\``
                 )
-                .setFooter({ text: 'Stumble Hize • PC System' })
+                .setFooter({ text: 'Stumble Trick • PC System' })
                 .setTimestamp();
             await interaction.reply({ embeds: [logEmbed] });
         } catch (error) { console.error(error); await interaction.reply({ content: '⚠️ Database error.', ephemeral: true }); }
@@ -638,7 +638,7 @@ client.on('interactionCreate', async (interaction) => {
         const username = interaction.options.getString('username');
         try {
             const user = await usersCollection.findOne({ username: new RegExp(`^${username}$`, 'i') });
-            if (!user) return interaction.reply(`<:checkmarkno:1577769874216845333> Could not find a player named **${username}**.`);
+            if (!user) return interaction.reply(`<:checkmarkno:1563377233811214469> Could not find a player named **${username}**.`);
             const crowns = user.crowns || 0;
             const trophies = user.skillRating || 0;
             const gemBalance = user.balances?.find(b => b.name === 'gems');
@@ -662,7 +662,7 @@ client.on('interactionCreate', async (interaction) => {
 
     // --- CREATETOURNEY COMMAND (Staff) ---
     if (commandName === 'createtourney') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const name = interaction.options.getString('name');
         const hours = interaction.options.getInteger('hours');
         const fee = interaction.options.getInteger('fee');
@@ -690,7 +690,7 @@ client.on('interactionCreate', async (interaction) => {
 
     // --- DOWNLOAD COMMAND (Staff) ---
     if (commandName === 'download') {
-        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1577769874216845333> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
+        if (!isStaff) return interaction.reply({ content: '<:checkmarkno:1563377233811214469> **Access Denied:** You need the **perms** role to use this command!', ephemeral: true });
         const folderLinkInput = interaction.options.getString('folder_link');
         const dllLinkInput = interaction.options.getString('dll_link');
         const sgVersion = interaction.options.getString('sg_version') || '0.56';
