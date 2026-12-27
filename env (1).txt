@@ -1,0 +1,12 @@
+sharedVersion=LIVE
+version=0.59
+Salt=V48EriPQXrcdxoF+pizYlwN+Uhd3Z9JP
+LeagueSalt=qfQo1tg+e4CEkyVuJVNkfTWlIP2oUe/e
+LoginSalt=xWbw0GGcIrVspa1oE/rD6Tavt3BMok63
+LeagueLoginSalt=i5h0SGKyoBlmQ/BAcYD2OsRBdm4cRV2Q
+mongoUri=mongodb+srv://StumbleFlix:asdasdasdasd@stumbleflix.qzftnie.mongodb.net/?appName=StumbleFlix
+PORT=80
+DISCORD_TOKEN=MTU4MzEzMjA5Mzg2Nzg5Mjc3MA.GQUqlU.Gb3IioeelIcSCT-c17A_E79c2dkC3jlEpfSvM8
+PUSHER_APP_KEY=293763e5880fae689ffb
+PUSHER_APP_SECRET=02772fc42281b79d5dab
+PHOTON_APP_ID=1bc0d9b0-ea05-4eec-9ca0-c28d5b678b58
