@@ -20,7 +20,7 @@ require('dotenv').config();
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 const mongoUri = process.env.mongoUri;
-const dbName = 'StumbleLizzy';
+const dbName = 'StumblePity-DataBase';
 const CARGO_PERMITIDO_ID = ['1586741608815001750', '1585299753409974381', '1585299753204326518'];
 const CARGO_BOOSTER_ID ='1586742464444760164';
 
