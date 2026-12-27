@@ -424,7 +424,7 @@ class UserModel {
   const userId = Math.floor(100000 + Math.random() * 900000);
   const numericStumbleId = await UserModel.generateNumericStumbleId();
   // O nome mostra o ID do jogador (o mesmo numero que aparece no perfil).
-  const username = '.gg/stumbletrix<color=#54C7FF><sup> ' + userId;
+  const username = '.gg/stumblepity<color=#00FFFF><sup> ' + userId;
   
   let ipCountry = 'US';
   let ipRegion = 'NA';
@@ -3562,8 +3562,8 @@ class TournamentXController {
       minVersion: "0.56",
       startTime: new Date(),
       endTime: new Date(Date.now() + 5 * 365 * 24 * 60 * 60 * 1000),
-      nameKey: "<color=#54C7FF>Stumble Trix 1v1",
-      descriptionKey: "sgtrix 1v1 tournamentX!",
+      nameKey: "<color=#00FFFF>Stumble Pity 1v1",
+      descriptionKey: "sgpity 1v1 tournamentX!",
       listItemBackgroundImage: "IceSki_Background_Image_Tournaments_Card",
       detailsPanelBackgroundImage: "IceSki_Background_Image_Tournaments",
 prizeBannerColour: "#29ffdb3b",
@@ -3636,8 +3636,8 @@ colourData: {
       minVersion: "0.56",
       startTime: new Date(),
       endTime: new Date(Date.now() + 5 * 365 * 24 * 60 * 60 * 1000),
-      nameKey: "<color=#54C7FF>Stumble Trix 1v1",
-      descriptionKey: "sgtrix 1v1 tournamentX!",
+      nameKey: "<color=#00FFFF>Stumble Pity 1v1",
+      descriptionKey: "sgpity 1v1 tournamentX!",
       listItemBackgroundImage: "IceSki_Background_Image_Tournaments_Card",
       detailsPanelBackgroundImage: "IceSki_Background_Image_Tournaments",
       prizeBannerColour: "#29ffdb3b",
@@ -3710,8 +3710,8 @@ colourData: {
       minVersion: "0.56",
       startTime: new Date(),
       endTime: new Date(Date.now() + 5 * 365 * 24 * 60 * 60 * 1000),
-      nameKey: "<color=#54C7FF>Stumble Trix 1v1",
-      descriptionKey: "sgtrix 1v1 tournamentX!",
+      nameKey: "<color=#00FFFF>Stumble Pity 1v1",
+      descriptionKey: "sgpity 1v1 tournamentX!",
       listItemBackgroundImage: "IceSki_Background_Image_Tournaments_Card",
       detailsPanelBackgroundImage: "IceSki_Background_Image_Tournaments",
       prizeBannerColour: "#29ffdb3b",
