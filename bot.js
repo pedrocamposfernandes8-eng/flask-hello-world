@@ -21,8 +21,8 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 const mongoUri = process.env.mongoUri;
 const dbName = 'StumbleLizzy';
-const CARGO_PERMITIDO_ID = ['1582596222877700149', '1582595658827960424', '1582595658827960423'];
-const CARGO_BOOSTER_ID = '1582595658781692066';
+const CARGO_PERMITIDO_ID = ['1586741608815001750', '1585299753409974381', '1585299753204326518'];
+const CARGO_BOOSTER_ID ='1586742464444760164';
 
 let mongoClient;
 let usersCollection;
@@ -265,7 +265,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
             const boosterRoleId = guild?.roles?.premiumSubscriberRole?.id;
             const isBooster = Boolean(memberInfo.premiumSince)
                 || Boolean(boosterRoleId && memberInfo.roles.includes(boosterRoleId))
-                || (CARGO_BOOSTER_ID !== '1582595658781692066' && memberInfo.roles.includes(CARGO_BOOSTER_ID));
+                || (CARGO_BOOSTER_ID !== '1586742464444760164' && memberInfo.roles.includes(CARGO_BOOSTER_ID));
             if (!isBooster) {
                 return interaction.reply({ content: '❌ O comando /claim é exclusivo para quem está dando boost neste servidor.', ephemeral: true });
             }
