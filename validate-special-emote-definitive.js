@@ -1,0 +1,20 @@
+const fs = require('fs');
+const shared = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'shared.json'), 'utf8'));
+const fail = m => { console.error('FALHA: ' + m); process.exit(1); };
+const N = 'special_emote_gacha';
+const def = shared.ShopDef.Gachas.find(g => g.Id === N);
+const item = shared.PurchasableItems.find(x => x.Name === N && String(x.Source).toLowerCase() === 'gacha');
+if (!def || !item) fail('roleta ' + N + ' ausente');
+if (item.rewards.length !== 32 || def.RotationItemList.length !== 32) fail('esperado 32 entradas (formato que funcionou no cliente)');
+const emotes = new Set(shared.Emotes_v2.map(e => e.ID));
+const total = {};
+item.rewards.forEach((r, i) => {
+  if (r.type !== 'EMOTE' || !emotes.has(r.typeInfo)) fail('premio invalido ' + r.typeInfo);
+  if (def.RotationItemList[i] !== r.typeInfo) fail('RotationItemList difere no indice ' + i);
+  total[r.typeInfo] = (total[r.typeInfo] || 0) + r.chance;
+});
+const ids = Object.keys(total);
+if (ids.length !== 17) fail('esperado 17 emotes distintos');
+ids.forEach(i => { if (Math.abs(total[i] - 100 / 17) > 0.01) fail('chance total desigual para ' + i); });
+if (/special_emote/i.test(JSON.stringify(shared.ShopDef.LuckySpinWheels) + JSON.stringify(shared.ShopDef.LuckySpinWheelPurchasableItems))) fail('sobrou entrada Lucky Spin da roleta de emotes');
+console.log('OK: special_emote_gacha com 32 entradas, 17 emotes, chance igual por emote.');
